@@ -1,0 +1,37 @@
+﻿@model EventPlanningCompany.Models.Event
+
+<h2>Create Event</h2>
+
+<form asp.action="CreateEvent" method="post">
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <label>Date</label>
+        <input asp-for="Date" type="date" />
+        <span asp-validation-for="Date"></span>
+    </div>
+
+    <div>
+        <label>Location</label>
+        <input asp-for="Location" />
+        <span asp-validation-for="Location"></span>
+    </div>
+
+    <div>
+        <label>Type</label>
+        <input asp-for="Type" />
+        <span asp-validation-for="Type"></span>
+    </div>
+
+    <div>
+        <label>Budget</label>
+        <input asp-for="Budget" />
+        <span asp-validation-for="Budget"></span>
+    </div>
+
+    <button type="submit">Save</button>
+</form>

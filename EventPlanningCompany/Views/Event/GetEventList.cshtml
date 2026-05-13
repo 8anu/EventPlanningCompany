@@ -1,0 +1,36 @@
+﻿@model IEnumerable<EventPlanningCompany.Models.Event>
+
+    <h2>Event List</h2>
+
+<a asp-action="CreateEvent">Create New Event</a>
+
+<table border="1">
+
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Type</th>
+        <th>Budget</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.EventId</td>
+            <td>@item.Name</td>
+            <td>@item.Date.ToShortDateString()</td>
+            <td>@item.Location</td>
+            <td>@item.Type</td>
+            <td>@item.Budget</td>
+            <td>
+                <a asp-action="EditEvent" asp-route-id="@item.EventId">
+                    Edit
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>
